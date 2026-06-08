@@ -1,0 +1,33 @@
+services:
+
+  rmq01:
+    image: rabbitmq:3-management
+    container_name: rmq01
+    hostname: rmq01
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+      RABBITMQ_ERLANG_COOKIE: "SECRET_COOKIE"
+    networks:
+      - rabbitmq_net
+
+  rmq02:
+    image: rabbitmq:3-management
+    container_name: rmq02
+    hostname: rmq02
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+      RABBITMQ_ERLANG_COOKIE: "SECRET_COOKIE"
+    networks:
+      - rabbitmq_net
+
+networks:
+  rabbitmq_net:
+    driver: bridge
